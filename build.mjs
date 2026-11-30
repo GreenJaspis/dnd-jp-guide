@@ -167,7 +167,8 @@ function glossary($) {
       html += `<div class="entry" data-cat="${k}"><div class="hd"><span class="ja">${esc(g[2])}</span>` +
         (g[3] ? '<span class="tag t-name">表記確認済</span>' : '<span class="tag t-tr">仮訳</span>') +
         `<span class="en">${esc(g[1])}</span></div><p class="desc">${tagify(g[4])}</p>` +
-        (g[5] && g[5] !== '—' ? `<p class="who"><b>効く対象: </b>${tagify(g[5])}</p>` : '') + '</div>';
+        (Array.isArray(g[5]) ? `<p class="who"><b>${esc(g[5][0])}: </b>${tagify(g[5][1])}</p>`
+          : g[5] && g[5] !== '—' ? `<p class="who"><b>効く対象: </b>${tagify(g[5])}</p>` : '') + '</div>';
     }
   }
   $('#glist').html(html);
